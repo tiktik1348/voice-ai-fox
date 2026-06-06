@@ -1,5 +1,4 @@
 import os
-import io
 import numpy as np
 import speech_recognition as sr
 import pyttsx3
@@ -7,7 +6,6 @@ import librosa
 import soundfile as sf
 import logging
 from typing import Optional, Tuple
-from datetime import datetime
 
 from backend.security import security_manager
 

@@ -3,8 +3,6 @@ import logging
 from datetime import datetime
 from cryptography.fernet import Fernet
 import hashlib
-import json
-import base64
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)

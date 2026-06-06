@@ -2,7 +2,7 @@ import imaplib
 import email
 from email.header import decode_header
 import logging
-from typing import List, Optional
+from typing import List
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -108,7 +108,8 @@ class EmailReader:
             if isinstance(decoded_header, bytes):
                 return decoded_header.decode(encoding or 'utf-8')
             return decoded_header
-        except:
+        except Exception as e:
+            logger.debug(f"Header decode failed: {e}")
             return str(header)
     
     def _get_email_body(self, message) -> str:
@@ -120,8 +121,9 @@ class EmailReader:
                         return part.get_payload(decode=True).decode('utf-8', errors='ignore')
             else:
                 return message.get_payload(decode=True).decode('utf-8', errors='ignore')
-        except:
-            pass
+        except Exception as e:
+            logger.debug(f"Failed to extract email body: {e}")
+            # fall through to return a helpful message
         return "Unable to read email body"
     
     def search_emails(self, query: str) -> List[dict]:

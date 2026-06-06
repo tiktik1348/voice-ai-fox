@@ -2,7 +2,7 @@ import os
 import cv2
 import numpy as np
 import logging
-from typing import Optional, Tuple
+from typing import Optional
 from datetime import datetime
 
 logging.basicConfig(level=logging.INFO)
@@ -67,7 +67,6 @@ class CameraManager:
             contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
             
             # Analyze colors
-            hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
             height, width = frame.shape[:2]
             
             description_parts = [

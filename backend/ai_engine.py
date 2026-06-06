@@ -1,12 +1,10 @@
 import logging
-from typing import Optional, Dict
+from typing import Dict
 from datetime import datetime
-import json
 
 from backend.voice_processor import voice_processor
 from backend.voice_cloner import voice_cloner
 from backend.camera_manager import camera_manager
-from backend.document_reader import document_reader
 from backend.email_reader import email_reader
 from backend.web_searcher import web_searcher
 from backend.memory import memory
@@ -62,31 +60,6 @@ class VoiceAIEngine:
             logger.error(f"Error stopping engine: {e}")
             return False
     
-    def __init__(self):
-        self.is_running = False
-        self.current_mode = 'normal'  # normal, elderly_mode, accessibility, focus
-        self.user_profile = memory.get_user_profile()
-        self.is_authenticated = False
-        self.wake_word = memory.get_preference('wake_word') or 'hello mr fox'
-        self.tone = 'friendly_sarcastic'
-        self.personality_traits = {
-            'humor': True,
-            'empathy': True,
-            'sarcasm': True,
-            'humanity': True
-        }
-
-    def start(self):
-        """Start the AI engine"""
-        try:
-            self.is_running = True
-            self.is_authenticated = False
-            self.wake_word = memory.get_preference('wake_word') or 'hello mr fox'
-            logger.info("VoiceAI Engine started")
-            return True
-        except Exception as e:
-            logger.error(f"Error starting engine: {e}")
-            return False
 
     def process_voice_command(self, audio_data=None, text_input: str = None) -> str:
         """
@@ -110,7 +83,7 @@ class VoiceAIEngine:
             # Check for threats
             threat_check = security_manager.detect_threats(text_input)
             if threat_check['detected']:
-                logger.warning(f"Threat detected in input")
+                logger.warning("Threat detected in input")
                 return "I detected a suspicious input. Please rephrase your request."
             
             # Handle passphrase if configured

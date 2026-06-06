@@ -2,7 +2,6 @@ import requests
 import logging
 from typing import List, Dict
 from bs4 import BeautifulSoup
-import json
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
