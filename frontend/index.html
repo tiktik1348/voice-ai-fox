@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceAI Fox - Your Intelligent Voice Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+    <div id="app" class="app-container dark-theme">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🦊 VoiceAI Fox</h1>
+                <p class="tagline">Your friendly, sarcastic voice assistant</p>
+            </div>
+            <div class="header-controls">
+                <button class="btn-icon" id="theme-toggle" title="Toggle theme">🌓</button>
+                <button class="btn-icon" id="settings-btn" title="Settings">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Panel -->
+            <section id="welcome-panel" class="panel welcome-panel">
+                <div class="welcome-content">
+                    <div class="fox-avatar">
+                        <div class="fox-icon">🦊</div>
+                    </div>
+                    <h2>Welcome to VoiceAI Fox!</h2>
+                    <p>I'm here to help you with voice commands, read your messages, see what's around you, and so much more.</p>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="start-btn">Get Started 🎤</button>
+                        <button class="btn btn-secondary" id="help-btn">Learn More</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Interface (Hidden by default) -->
+            <section id="main-interface" class="panel main-interface" style="display: none;">
+                <!-- Voice Command Interface -->
+                <div class="voice-interface">
+                    <div class="mic-button-container">
+                        <button class="btn-mic" id="listen-btn" title="Click to listen">
+                            <span class="mic-icon">🎤</span>
+                            <span class="mic-status">Click to speak</span>
+                        </button>
+                        <p class="voice-hint">Click the microphone and speak your command</p>
+                    </div>
+
+                    <!-- Text Input Alternative -->
+                    <div class="text-input-area">
+                        <input type="text" id="text-input" class="text-input" placeholder="Or type your command here...">
+                        <button class="btn btn-primary" id="send-btn">Send</button>
+                    </div>
+                </div>
+
+                <!-- Response Display -->
+                <div class="response-area">
+                    <div id="response-container" class="response-container">
+                        <!-- Responses appear here -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-action" id="email-btn">📧 Emails</button>
+                    <button class="btn btn-action" id="camera-btn">📷 Camera</button>
+                    <button class="btn btn-action" id="documents-btn">📄 Documents</button>
+                    <button class="btn btn-action" id="schedule-btn">📅 Schedule</button>
+                    <button class="btn btn-action" id="alarms-btn">⏰ Alarms</button>
+                    <button class="btn btn-action" id="voice-btn">🎵 Voice</button>
+                </div>
+            </section>
+
+            <!-- Modals -->
+            <!-- Settings Modal -->
+            <div id="settings-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Settings</h2>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="settings-section">
+                            <h3>User Profile</h3>
+                            <div class="form-group">
+                                <label for="profile-name">Name:</label>
+                                <input type="text" id="profile-name" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-age">Age:</label>
+                                <input type="number" id="profile-age" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="elderly-mode">
+                                    Enable Elderly Mode (slower speech)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Voice Settings</h3>
+                            <div class="form-group">
+                                <label for="voice-speed">Voice Speed:</label>
+                                <input type="range" id="voice-speed" min="0.5" max="2" step="0.1" value="1">
+                                <span id="speed-value">1.0x</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="voice-volume">Volume:</label>
+                                <input type="range" id="voice-volume" min="0" max="100" value="100">
+                                <span id="volume-value">100%</span>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Theme</h3>
+                            <select id="theme-select" class="form-input">
+                                <option value="dark">Dark Mode</option>
+                                <option value="light">Light Mode</option>
+                                <option value="forest">Forest Green</option>
+                                <option value="ocean">Ocean Blue</option>
+                                <option value="sunset">Sunset Orange</option>
+                                <option value="midnight">Midnight Purple</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3>Email Configuration</h3>
+                            <div class="form-group">
+                                <label for="email-input">Email Address:</label>
+                                <input type="email" id="email-input" class="form-input">
+                            </div>
+                            <button class="btn btn-primary" id="email-connect-btn">Connect Email</button>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" id="close-settings">Close</button>
+                        <button class="btn btn-primary" id="save-settings">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Email Modal -->
+            <div id="email-modal" class="modal" style="display: none;">
+                <div class="modal-content modal-lg">
+                    <div class="modal-header">
+                        <h2>📧 Your Emails</h2>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="email-list" class="email-list">
+                            <p>Loading emails...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera Modal -->
+            <div id="camera-modal" class="modal" style="display: none;">
+                <div class="modal-content modal-lg">
+                    <div class="modal-header">
+                        <h2>📷 Camera View</h2>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="camera-feed" class="camera-feed">
+                            <p>Loading camera...</p>
+                        </div>
+                        <div id="camera-description" class="camera-description">
+                            <!-- AI description of camera view -->
+                        </div>
+                        <button class="btn btn-primary" id="capture-btn">📸 Capture Snapshot</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Clone Modal -->
+            <div id="voice-modal" class="modal" style="display: none;">
+                <div class="modal-content modal-lg">
+                    <div class="modal-header">
+                        <h2>🎵 Voice Settings</h2>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="voice-section">
+                            <h3>Record Your Voice</h3>
+                            <p>Record a 10-second sample of your voice to create a custom voice profile.</p>
+                            <div class="voice-recording">
+                                <button class="btn btn-primary" id="record-voice-btn">🎤 Start Recording</button>
+                                <div id="recording-timer" style="display: none;">
+                                    Recording: <span id="timer">0</span>s
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="voice-section">
+                            <h3>Your Voice Profiles</h3>
+                            <div id="voice-list" class="voice-list">
+                                <p>No voice profiles yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schedule Modal -->
+            <div id="schedule-modal" class="modal" style="display: none;">
+                <div class="modal-content modal-lg">
+                    <div class="modal-header">
+                        <h2>📅 Schedule & Alarms</h2>
+                        <button class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="schedule-section">
+                            <h3>Set Alarm</h3>
+                            <div class="form-group">
+                                <label for="alarm-name">Alarm Name:</label>
+                                <input type="text" id="alarm-name" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="alarm-time">Time:</label>
+                                <input type="time" id="alarm-time" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="alarm-repeat">
+                                    Repeat Daily
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" id="add-alarm-btn">Add Alarm</button>
+                        </div>
+
+                        <div class="schedule-section">
+                            <h3>Your Alarms</h3>
+                            <div id="alarms-list" class="alarms-list">
+                                <p>No alarms set</p>
+                            </div>
+                        </div>
+
+                        <div class="schedule-section">
+                            <h3>Upcoming Events</h3>
+                            <div id="events-list" class="events-list">
+                                <p>No upcoming events</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>VoiceAI Fox - Your intelligent, friendly, sarcastic voice assistant 🦊</p>
+            <p class="footer-links">
+                <a href="#help">Help</a> | 
+                <a href="#privacy">Privacy</a> | 
+                <a href="#security">Security</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/voice.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+/* Theme Variations */
+
+/* Dark Mode (Default) */
+.app-container.dark-theme {
+    --bg-dark: #0F0F0F;
+    --bg-light: #1A1A1A;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B0B0B0;
+    --border-color: #333333;
+}
+
+/* Light Mode */
+.app-container.light-theme {
+    --bg-dark: #F5F5F5;
+    --bg-light: #FFFFFF;
+    --text-primary: #222222;
+    --text-secondary: #666666;
+    --border-color: #E0E0E0;
+}
+
+.light-theme .header {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.light-theme .panel {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Forest Green Theme */
+.app-container.forest-theme {
+    --primary-color: #2D6A4F;
+    --secondary-color: #40916C;
+    --bg-dark: #1B4332;
+    --bg-light: #2D6A4F;
+    --text-primary: #D8F3DC;
+    --text-secondary: #A7D8B8;
+    --border-color: #40916C;
+}
+
+.forest-theme .header {
+    background: linear-gradient(135deg, #40916C, #2D6A4F);
+}
+
+/* Ocean Blue Theme */
+.app-container.ocean-theme {
+    --primary-color: #0077B6;
+    --secondary-color: #00B4D8;
+    --bg-dark: #03045E;
+    --bg-light: #0D47A1;
+    --text-primary: #CAF0F8;
+    --text-secondary: #90E0EF;
+    --border-color: #00B4D8;
+}
+
+.ocean-theme .header {
+    background: linear-gradient(135deg, #0D47A1, #0077B6);
+}
+
+/* Sunset Orange Theme */
+.app-container.sunset-theme {
+    --primary-color: #FF8C42;
+    --secondary-color: #FFA500;
+    --bg-dark: #2D1B17;
+    --bg-light: #3F251A;
+    --text-primary: #FFDBAC;
+    --text-secondary: #FFB997;
+    --border-color: #FF8C42;
+}
+
+.sunset-theme .header {
+    background: linear-gradient(135deg, #FF6B35, #FF8C42);
+}
+
+/* Midnight Purple Theme */
+.app-container.midnight-theme {
+    --primary-color: #9D4EDD;
+    --secondary-color: #7B2CBF;
+    --bg-dark: #1D0033;
+    --bg-light: #3D0066;
+    --text-primary: #E0AAFF;
+    --text-secondary: #C77DFF;
+    --border-color: #9D4EDD;
+}
+
+.midnight-theme .header {
+    background: linear-gradient(135deg, #7B2CBF, #9D4EDD);
+}
+
+/* High Contrast Mode */
+.app-container.high-contrast {
+    --bg-dark: #000000;
+    --bg-light: #1A1A1A;
+    --text-primary: #FFFFFF;
+    --text-secondary: #CCCCCC;
+    --border-color: #FFFFFF;
+}
+
+.high-contrast .btn-action {
+    border-width: 3px;
+}
+
+.high-contrast .panel {
+    border-width: 2px;
+}
+
+/* Transitions for theme changes */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
